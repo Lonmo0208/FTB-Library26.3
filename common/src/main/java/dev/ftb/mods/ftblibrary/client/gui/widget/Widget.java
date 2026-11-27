@@ -35,10 +35,21 @@ public class Widget implements IScreenWrapper, Comparable<Widget> {
         parent = p;
     }
 
-    // TODO: I think this is right.
     public static boolean isMouseButtonDown(MouseButton button) {
         int buttons = SDLMouse.SDL_GetMouseState(null, null);
-        int mask = 1 << (button.id - 1);
+        // 26.3: SDL_GetMouseState returns a bitmask indexed by the raw 1-based SDL button ids
+        // (1=left, 2=middle, 3=right, 4=X1, 5=X2), but our logical ids are GLFW-style
+        // (0=left, 1=right, 2=middle, 3=back, 4=next). Map before shifting, otherwise the
+        // left button tests the wrong bit and dragging stops working.
+        int sdlId = switch (button.id) {
+            case 0 -> 1;
+            case 1 -> 3;
+            case 2 -> 2;
+            case 3 -> 4;
+            case 4 -> 5;
+            default -> button.id;
+        };
+        int mask = sdlId >= 1 && sdlId <= 32 ? 1 << (sdlId - 1) : 0;
         return (buttons & mask) != 0;
     }
 

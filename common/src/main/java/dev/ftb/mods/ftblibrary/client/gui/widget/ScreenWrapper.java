@@ -41,18 +41,18 @@ public class ScreenWrapper extends Screen implements IScreenWrapper {
     public boolean mouseClicked(MouseButtonEvent event, boolean flag) {
         wrappedGui.updateMouseOver((int) event.x(), (int) event.y());
 
-        if (event.button() == MouseButton.BACK.id) {
+        if (MouseButton.fromSDL(event.button()) == MouseButton.BACK) {
             wrappedGui.onBack();
             return true;
         } else {
-            return wrappedGui.mousePressed(MouseButton.get(event.button())) || super.mouseClicked(event, flag);
+            return wrappedGui.mousePressed(MouseButton.fromSDL(event.button())) || super.mouseClicked(event, flag);
         }
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
         wrappedGui.updateMouseOver((int) event.x(), (int) event.y());
-        wrappedGui.mouseReleased(MouseButton.get(event.button()));
+        wrappedGui.mouseReleased(MouseButton.fromSDL(event.button()));
         return super.mouseReleased(event);
     }
 
@@ -63,7 +63,7 @@ public class ScreenWrapper extends Screen implements IScreenWrapper {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent mouseButtonEvent, double dragX, double dragY) {
-        return wrappedGui.mouseDragged(mouseButtonEvent.button(), dragX, dragY) || super.mouseDragged(mouseButtonEvent, dragX, dragY);
+        return wrappedGui.mouseDragged(MouseButton.fromSDL(mouseButtonEvent.button()).id, dragX, dragY) || super.mouseDragged(mouseButtonEvent, dragX, dragY);
     }
 
     @Override

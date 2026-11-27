@@ -12,7 +12,12 @@ public class NeoNetworkingImpl implements Networking {
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
-        PacketDistributor.sendToPlayer(player, payload);
+        // 26.3: a connection that never negotiated this channel (GameTest mock players, fake players from other
+        // mods) makes NeoForge throw an exception that crashes the server; such a player has no FTB client
+        // code to read the payload anyway, so silently skip it.
+        if (player.connection != null && player.connection.hasChannel(payload)) {
+            PacketDistributor.sendToPlayer(player, payload);
+        }
     }
 
     @Override
