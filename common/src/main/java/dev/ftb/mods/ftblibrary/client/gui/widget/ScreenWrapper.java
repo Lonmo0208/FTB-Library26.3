@@ -1,6 +1,7 @@
 package dev.ftb.mods.ftblibrary.client.gui.widget;
 
 import dev.ftb.mods.ftblibrary.client.gui.IScreenWrapper;
+import dev.ftb.mods.ftblibrary.integration.JEIIntegration;
 import dev.ftb.mods.ftblibrary.client.gui.input.Key;
 import dev.ftb.mods.ftblibrary.client.gui.input.MouseButton;
 import dev.ftb.mods.ftblibrary.platform.Platform;
@@ -83,7 +84,12 @@ public class ScreenWrapper extends Screen implements IScreenWrapper {
                 }
                 return true;
             } else if (Platform.get().isModLoaded("jei")) {
-                wrappedGui.getIngredientUnderMouse().ifPresent(underMouse -> handleIngredientKey(key, underMouse.ingredient()));
+                // 26.3: FTB screens are plain Screens, so JEI's container-screen handler never sees them; route the
+                // recipe/uses keys ourselves for whatever ingredient the GUI is currently hovering.
+                var underMouse = wrappedGui.getIngredientUnderMouse().orElse(null);
+                if (underMouse != null && JEIIntegration.handleIngredientKey(key, underMouse.ingredient())) {
+                    return true;
+                }
             }
 
             return super.keyPressed(event);
@@ -98,10 +104,6 @@ public class ScreenWrapper extends Screen implements IScreenWrapper {
     @Override
     public boolean charTyped(CharacterEvent event) {
         return wrappedGui.charTyped(event) || super.charTyped(event);
-    }
-
-    private void handleIngredientKey(Key key, Object object) {
-        //FIXME: FTBLibJEIIntegration.handleIngredientKey(key, object);
     }
 
     @Override
