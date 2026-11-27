@@ -24,7 +24,6 @@ import net.minecraft.network.chat.Component;
 import org.apache.commons.lang3.Validate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.sdl.SDLKeycode;
 import org.lwjgl.sdl.SDLMouse;
 
 import java.util.*;
@@ -237,11 +236,13 @@ public abstract class BaseScreen extends Panel {
             mc.player.closeContainer();
         }
 
-        if (usePreviousScreenOnBack()) {
-            if (openPrevScreen && getPrevScreen() != null) {
-                mc.gui.setScreen(getPrevScreen());
-                SDLMouse.SDL_WarpMouseInWindow(getWindow().handle(), (float) mx, (float) my);
-            }
+        // 26.3: this used to call setScreen() only when a previous screen existed, so a GUI opened straight from
+        // the world (prevScreen == null, e.g. the quest book opened by right-clicking the item) could never be
+        // dismissed - Escape looked like it did nothing. Always resolve a target: null simply closes the GUI.
+        Screen closeTarget = openPrevScreen && usePreviousScreenOnBack() ? getPrevScreen() : null;
+        mc.gui.setScreen(closeTarget);
+        if (closeTarget != null) {
+            SDLMouse.SDL_WarpMouseInWindow(getWindow().handle(), (float) mx, (float) my);
         }
 
         modalPanels.clear();
@@ -430,7 +431,7 @@ public abstract class BaseScreen extends Panel {
             return modalPanels.peekFirst().keyPressed(event);  // we already checked it's not empty
         } else if (super.keyPressed(event)) {
             return true;
-        } else if (InputConstants.isKeyDown(SDLKeycode.SDLK_F3) && event.is(SDLKeycode.SDLK_B)) {
+        } else if (InputConstants.isKeyDown(InputConstants.KEY_F3) && event.is(InputConstants.KEY_B)) {
             Theme.renderDebugBoxes = !Theme.renderDebugBoxes;
             return true;
         }

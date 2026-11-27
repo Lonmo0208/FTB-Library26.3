@@ -23,7 +23,7 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Mth;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.sdl.SDLKeycode;
+import org.lwjgl.sdl.SDLScancode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -193,7 +193,7 @@ public class EditConfigScreen extends AbstractThreePanelScreen<EditConfigScreen.
             return true;
         } else if (event.is(InputConstants.KEY_ADD) || event.is(InputConstants.KEY_EQUALS)) {
             buttonExpandAll.onClicked(MouseButton.LEFT);
-        } else if (event.is(InputConstants.KEY_MINUS) || event.is(SDLKeycode.SDLK_KP_MEMSUBTRACT)) { // TODO: .KEY_KP_SUBTRACT (used to be this, not sure)
+        } else if (event.is(InputConstants.KEY_MINUS) || event.is(SDLScancode.SDL_SCANCODE_KP_MINUS)) { // TODO: .KEY_KP_SUBTRACT (used to be this, not sure)
             buttonCollapseAll.onClicked(MouseButton.LEFT);
         }
         return false;

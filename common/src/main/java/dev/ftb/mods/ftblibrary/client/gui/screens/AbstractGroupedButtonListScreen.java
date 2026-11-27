@@ -15,7 +15,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.sdl.SDLKeycode;
+import org.lwjgl.sdl.SDLScancode;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -99,7 +99,7 @@ public abstract class AbstractGroupedButtonListScreen<G, E> extends AbstractButt
             return true;
         } else if (event.is(InputConstants.KEY_ADD) || event.is(InputConstants.KEY_EQUALS)) {
             toggleAll(false);
-        } else if (event.is(InputConstants.KEY_MINUS) || event.is(SDLKeycode.SDLK_KP_MEMSUBTRACT)) { // TODO: .KEY_KP_SUBTRACT (used to be this, not sure)
+        } else if (event.is(InputConstants.KEY_MINUS) || event.is(SDLScancode.SDL_SCANCODE_KP_MINUS)) { // TODO: .KEY_KP_SUBTRACT (used to be this, not sure)
             toggleAll(true);
         }
         return false;

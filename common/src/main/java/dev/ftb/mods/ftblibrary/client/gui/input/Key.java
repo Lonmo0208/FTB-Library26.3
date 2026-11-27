@@ -5,11 +5,16 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
-import org.lwjgl.sdl.SDLKeycode;
 
 public record Key(KeyEvent event) {
-    public boolean is(int k) {
-        return event.key() == k;
+    /**
+     * Compare against a key <b>scancode</b>. In Minecraft 26.3 {@link KeyEvent#key()} carries the SDL scancode
+     * (that is what {@code InputConstants.KEY_*} and {@code SDLScancode.SDL_SCANCODE_*} hold), while
+     * {@link KeyEvent#keycode()} carries the SDL keycode ({@code SDLKeycode.SDLK_*}). Mixing the two up - as the
+     * original 26.3 port did for Enter/Backspace - silently breaks the shortcut, so always pass a scancode here.
+     */
+    public boolean is(int scancode) {
+        return event.key() == scancode;
     }
 
     public InputConstants.Key getInputMapping() {
@@ -27,11 +32,11 @@ public record Key(KeyEvent event) {
     }
 
     public boolean enter() {
-        return is(SDLKeycode.SDLK_KP_ENTER);
+        return is(InputConstants.KEY_RETURN);
     }
 
     public boolean backspace() {
-        return is(SDLKeycode.SDLK_BACKSPACE);
+        return is(InputConstants.KEY_BACKSPACE);
     }
 
     public boolean cut() {
@@ -51,7 +56,7 @@ public record Key(KeyEvent event) {
     }
 
     public boolean deselectAll() {
-        return is(SDLKeycode.SDLK_D) && event.hasControlDown() && !event.hasShiftDown() && !event.hasAltDown();
+        return is(InputConstants.KEY_D) && event.hasControlDown() && !event.hasShiftDown() && !event.hasAltDown();
     }
 
     public KeyModifiers modifiers() {

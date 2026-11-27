@@ -1,5 +1,6 @@
 package dev.ftb.mods.ftblibrary.client.gui.widget;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.ftb.mods.ftblibrary.client.gui.CursorType;
 import dev.ftb.mods.ftblibrary.client.gui.WidgetType;
 import dev.ftb.mods.ftblibrary.client.gui.input.Key;
@@ -18,7 +19,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.StringUtil;
 import net.minecraft.util.Util;
 import org.joml.Matrix3x2fStack;
-import org.lwjgl.sdl.SDLKeycode;
 
 import org.jspecify.annotations.Nullable;
 
@@ -377,19 +377,19 @@ public class TextBox extends Widget implements IFocusableWidget {
             return true;
         } else {
             switch (key.event().key()) {
-                case SDLKeycode.SDLK_ESCAPE -> {
+                case InputConstants.KEY_ESCAPE -> {
                     setFocused(false);
                     return true;
                 }
-                case SDLKeycode.SDLK_BACKSPACE -> {
+                case InputConstants.KEY_BACKSPACE -> {
                     deleteText(-1);
                     return true;
                 }
-                case SDLKeycode.SDLK_HOME -> {
+                case InputConstants.KEY_HOME -> {
                     moveCursorToStart(isShiftKeyDown());
                     return true;
                 }
-                case SDLKeycode.SDLK_LEFT -> {
+                case InputConstants.KEY_LEFT -> {
                     if (isCtrlKeyDown()) {
                         moveCursorTo(getWordPosition(-1), isShiftKeyDown());
                     } else {
@@ -397,7 +397,7 @@ public class TextBox extends Widget implements IFocusableWidget {
                     }
                     return true;
                 }
-                case SDLKeycode.SDLK_RIGHT -> {
+                case InputConstants.KEY_RIGHT -> {
                     if (isCtrlKeyDown()) {
                         moveCursorTo(getWordPosition(1), isShiftKeyDown());
                     } else {
@@ -405,22 +405,22 @@ public class TextBox extends Widget implements IFocusableWidget {
                     }
                     return true;
                 }
-                case SDLKeycode.SDLK_END -> {
+                case InputConstants.KEY_END -> {
                     moveCursorToEnd(isShiftKeyDown());
                     return true;
                 }
-                case SDLKeycode.SDLK_DELETE -> {
+                case InputConstants.KEY_DELETE -> {
                     deleteText(1);
                     return true;
                 }
-                case SDLKeycode.SDLK_RETURN, SDLKeycode.SDLK_KP_ENTER -> {
+                case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> {
                     if (validText) {
                         setFocused(false);
                         onEnterPressed();
                     }
                     return true;
                 }
-                case SDLKeycode.SDLK_TAB -> {
+                case InputConstants.KEY_TAB -> {
                     if (validText) {
                         setFocused(false);
                         onTabPressed();
