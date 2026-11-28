@@ -13,10 +13,10 @@ base {
     archivesName = archives_base_name
 }
 
-apply from: 'file:///E:/FTB/mods-meta/maven.gradle'
-apply from: 'file:///E:/FTB/mods-meta/publishing-2.gradle'
-apply from: 'file:///E:/FTB/mods-meta/utils.gradle'
-apply from: 'file:///E:/FTB/mods-meta/changelog.gradle'
+apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/v1/gradle/maven.gradle'
+apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/v1/gradle/publishing-2.gradle'
+apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/v1/gradle/utils.gradle'
+apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/v1/gradle/changelog.gradle'
 
 allprojects {
     apply plugin: 'idea'

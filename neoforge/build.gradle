@@ -34,11 +34,11 @@ neoForge {
 
 repositories {
     maven {
-        url "https://neoforged.forgecdn.net/releases/"
+        url "https://maven.neoforged.net/releases/"
     }
 }
 
-apply from: "file:///E:/FTB/mods-meta/extra-local-mods.gradle"
+apply from: "https://raw.githubusercontent.com/FTBTeam/mods-meta/main/gradle/extra-local-mods.gradle"
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime

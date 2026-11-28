@@ -24,7 +24,7 @@ loom {
     }
 }
 
-apply from: "file:///E:/FTB/mods-meta/extra-local-mods.gradle"
+apply from: "https://raw.githubusercontent.com/FTBTeam/mods-meta/main/gradle/extra-local-mods.gradle"
 
 repositories {
     maven {
